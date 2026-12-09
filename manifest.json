@@ -2,7 +2,7 @@
   "schemaVersion": 1,
   "id": "projectmushroom.bliksem",
   "name": "BLIKSEM",
-  "version": "0.5.1",
+  "version": "0.5.2",
   "author": "Project Mushroom",
   "license": "MIT",
   "description": "DI.fm on an amber CRT: a bolt on the bar with the current track.",
@@ -14,27 +14,14 @@
   },
   "barWidget": {
     "displayName": "BLIKSEM",
-    "description": "Click opens the player: as a drawer under the bar, a window, a window on a workspace of its own, or fullscreen. Middle click plays or stops. Scroll hops channels. Right click likes the track.",
+    "description": "Click opens the player, the way its own status bar says: a drawer under the bar, a window, a workspace of its own, or fullscreen. Middle click plays or stops. Scroll hops channels. Right click likes the track.",
     "category": "Media",
     "allowMultiple": false,
     "defaultSection": "right",
     "defaults": {
-      "maxTitle": 20,
-      "opens": "drawer"
+      "maxTitle": 20
     },
     "schema": [
-      {
-        "key": "opens",
-        "type": "enum",
-        "label": "Click opens",
-        "options": [
-          "drawer",
-          "window",
-          "workspace",
-          "fullscreen"
-        ],
-        "defaultValue": "drawer"
-      },
       {
         "key": "maxTitle",
         "type": "integer",
