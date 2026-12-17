@@ -2,7 +2,8 @@
 
 A DI.fm player on an amber CRT, with a lightning bolt on your bar. Curved glass, phosphor glow, VGA font, foul language.
 
-You need a DI.fm premium listen key.
+Radio playback needs a DI.fm premium listen key. The desktop audio visualizer works without an account.
+See [BLIKSEM 0.7.0](https://github.com/projectmushroom/bliksem/releases/tag/v0.7.0) for Linux and Mac downloads.
 
 ## Install
 
@@ -10,7 +11,21 @@ You need a DI.fm premium listen key.
 omarchy plugin add https://github.com/projectmushroom/omarchy-bliksem.git --enable
 ```
 
-Then click the bolt, paste your key into `key>` with `Ctrl+V`, press `Enter`, and pick a channel.
+For radio, click the bolt, paste your key into `key>` with `Ctrl+V`, press `Enter`, and pick a channel.
+
+## Visualize desktop audio
+
+Start a mix in your browser or music player, then run
+
+```sh
+~/.config/omarchy/plugins/projectmushroom.bliksem/bin/bliksem --system
+```
+
+This opens a separate visualizer. Use **O** to select the output, **G** to toggle Flux and **P** for Potato mode.
+Everything starts in amber. Press **M** for colour and **0** to restore amber. Press **?** for shortcuts or **Esc** to quit.
+System audio needs `pactl` and `parec` from libpulse with PipeWire’s PulseAudio service or PulseAudio.
+
+[Full visualizer controls and screenshots](https://github.com/projectmushroom/bliksem#subphase)
 
 ## On the bar
 
@@ -28,6 +43,9 @@ The music keeps playing when the window is closed. Media keys and Omarchy's medi
 | | |
 |---|---|
 | `Space` | play or stop |
+| `V` | visualize radio playback |
+| `S` | visualize desktop audio |
+| `N` | toggle Night Drive |
 | `↑` `↓` | hop channels |
 | `F` | fullscreen, `Esc` to leave |
 | `Ctrl` `+` `-` `0` | zoom |
@@ -58,7 +76,11 @@ This prints a report you can give to an AI agent or paste into an issue. It leav
 
 ## Update and remove
 
-When there's a new version, a `[ NEW SHIT x.y.z ]` button appears on the player's status bar. Click it, and the player updates and restarts. You can also do it by hand:
+BLIKSEM checks GitHub Releases on startup and every six hours. Click the version in the status bar to check
+again, then click `[ INSTALL x.y.z ]` to install and restart. In the visualizer, press **U** to check and **U** again
+to confirm an available update.
+
+To upgrade from 0.6.0 or update the whole bar plugin, run the first command below. The other two disable or remove it.
 
 ```sh
 omarchy plugin update projectmushroom.bliksem
@@ -68,8 +90,8 @@ omarchy plugin remove projectmushroom.bliksem
 
 ## What's in here
 
-`bin/bliksem` is a small script that runs the prebuilt player for your machine: `bin/x86_64/bliksem` or `bin/aarch64/bliksem`, the latter built on Apple Silicon with Asahi. If the player can't start or dies, you get a desktop notification, and its errors go to `~/.local/state/bliksem.log`.
+`bin/bliksem` is a small script that runs the prebuilt player for your machine: `bin/x86_64/bliksem` or `bin/aarch64/bliksem`, both built natively by GitHub Actions. After an in-app update the launcher uses `bliksem.updated` until the bundled player catches up. If the player can't start or dies, you get a desktop notification, and its errors go to `~/.local/state/bliksem.log`.
 
-The players are built from a separate private source repo. Plugins run unsandboxed and so do these, so only install this if you trust it. It needs Omarchy 4 with Quickshell plugin support, and `alsa-lib` with `pipewire-alsa`.
+The players come from the [BLIKSEM source repository](https://github.com/projectmushroom/bliksem). Plugins run unsandboxed and so do these, so only install this if you trust it. It needs Omarchy 4 with Quickshell plugin support, and `alsa-lib` with `pipewire-alsa`.
 
 The plugin's QML and manifest are MIT, see `LICENSE`. The screen font is the Px437 IBM VGA 9x16 by VileR, under CC BY-SA 4.0, see `FONT-LICENSE.txt`. Compiled-in open source packages are listed in `THIRD-PARTY.txt`. BLIKSEM is an unofficial player and has nothing to do with DI.fm.
