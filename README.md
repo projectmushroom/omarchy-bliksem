@@ -3,7 +3,7 @@
 A DI.fm player on an amber CRT, with a lightning bolt on your bar. Curved glass, phosphor glow, VGA font, foul language.
 
 Radio playback needs a DI.fm premium listen key. The desktop audio visualizer works without an account.
-See [BLIKSEM 0.7.0](https://github.com/projectmushroom/bliksem/releases/tag/v0.7.0) for Linux and Mac downloads.
+See [BLIKSEM 0.8.0](https://github.com/projectmushroom/bliksem/releases/tag/v0.8.0) for Linux and Mac downloads.
 
 ## Install
 
@@ -22,6 +22,7 @@ Start a mix in your browser or music player, then run
 ```
 
 This opens a separate visualizer. Use **O** to select the output, **G** to toggle Flux and **P** for Potato mode.
+Press **6–9** for Monolith, Canopy, Faultline or Braid. Press **X** to shuffle all nine scenes to the beat.
 Everything starts in amber. Press **M** for colour and **0** to restore amber. Press **?** for shortcuts or **Esc** to quit.
 System audio needs `pactl` and `parec` from libpulse with PipeWire’s PulseAudio service or PulseAudio.
 
